@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Six Impossible Things</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, professional: an operations firm for households, founders and organizations
+   IDEA the executive's daily briefing: a docket of very different things, all marked handled
+   PICTURE founder portrait in an arched frame with a live briefing card checking items off across every client type
+   WHIMSY Wonderland touches: card suits, a looking-glass frame, a pocket watch, Carroll lines as section notes
+   COLOUR deep blue band, white ground, moss green accent, warm brown ink and footer
+   TYPE Newsreader for headings, Inter for text
+   LAYOUT laptop: title and search left, portrait and briefing right; phone: title, portrait, briefing, search */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1619);--ink:light-dark(#2b211a,#eef1ec);--soft:light-dark(#5f574e,#b3bdb6);--line:light-dark(#e2e5de,#26343a);--panel:light-dark(#f1f5ef,#162126);--card:light-dark(#ffffff,#1a272d);--plum:#1f4561;--garnet:#4d7c3a;--garnet2:light-dark(#4d7c3a,#97c97b)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,textarea,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:500;letter-spacing:-.015em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:14px}
+.lede{color:var(--soft);font-size:17px;max-width:62ch;margin:0 0 32px}
+nav{position:sticky;top:0;z-index:20;background:var(--plum);color:#fff}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;padding:14px max(5vw,16px)}
+.logo{font:600 21px/1 Newsreader,serif;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
+.logo i{font-style:normal;color:#a9d38f}
+nav a.l{text-decoration:none;font-size:15px;opacity:.82;padding:8px 0}
+nav a.l:hover{opacity:1}
+nav a.cta{background:#fff;color:var(--plum);text-decoration:none;font-weight:600;font-size:15px;padding:9px 16px;border-radius:4px}
+.hero{background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='%23ffffff' fill-opacity='.05' font-family='serif' font-size='30'%3E%3Ctext x='14' y='40'%3E%E2%99%A0%3C/text%3E%3Ctext x='104' y='70' transform='rotate(18 104 70)'%3E%E2%99%A5%3C/text%3E%3Ctext x='40' y='140' transform='rotate(-14 40 140)'%3E%E2%99%A6%3C/text%3E%3Ctext x='130' y='165'%3E%E2%99%A3%3C/text%3E%3C/g%3E%3C/svg%3E");color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,64px);line-height:1.03}
+.hero p.sub{font-size:18px;color:#d9e5ee;max-width:46ch;margin:18px 0 28px}
+.kicker{font-size:15px;font-weight:600;color:var(--garnet2);margin:0 0 8px}
+.hero .kicker{color:#a9d38f}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.door{cursor:pointer;text-align:left;border:1px solid #ffffff4d;background:#ffffff12;color:#fff;border-radius:6px;padding:14px 16px;min-height:56px;font-size:16px;font-weight:500}
+.door:hover{background:#ffffff26}
+.door span{display:block;font-size:13px;color:#d9e5ee;font-weight:400}
+.door:focus-visible{outline:3px solid #a9d38f;outline-offset:2px}
+.more{cursor:pointer;border:0;background:none;color:var(--garnet2);font-weight:600;font-size:15px;padding:12px 0;min-height:44px}
+.find{background:#fff;color:#2b211a;border-radius:6px;padding:18px;box-shadow:0 18px 40px #0000004d}
+.find label{display:block;font-weight:600;margin-bottom:10px}
+.find input{width:100%;font-size:16px;padding:13px 14px;border:1.5px solid #c9cfc4;border-radius:4px;color:#2b211a;background:#fff}
+.find input:focus{outline:3px solid #4d7c3a55;border-color:#4d7c3a}
+.hits{list-style:none;margin:10px 0 0;padding:0}
+.hits li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid #e6eae2}
+.hits small{display:block;color:#635b52;font-size:13px}
+.hint{font-size:14px;color:#635b52;margin:10px 0 0}
+.stage{position:relative;display:grid;justify-items:end}
+.portrait{width:min(370px,80%);aspect-ratio:4/5;border-radius:50%;overflow:hidden;background:radial-gradient(ellipse at 35% 30%,#3d7090,#15324a 70%);border:12px solid #8a6342;box-shadow:0 0 0 3px #c9a46c,0 0 0 9px #5a3f29,inset 0 0 0 3px #c9a46c,0 24px 50px #00000066;position:relative;display:grid;place-items:center}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,#ffffff26 0 18%,transparent 38%);pointer-events:none}
+.portrait svg{width:62%;opacity:.5}
+.portrait .ph{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;color:#d9e5ee}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.snap{background:#fff;padding:10px 10px 14px;box-shadow:0 14px 30px #00000033;transform:rotate(-2.5deg);max-width:280px;margin:22px 0 26px}
+.snap img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.brief{position:absolute;left:0;bottom:-28px;width:min(330px,78%);background:#fff;color:#2b211a;border-radius:6px;box-shadow:0 22px 48px #00000066;padding:18px 18px 10px}
+.brief h3{font-size:19px;margin-bottom:4px}
+.brief .d{font-size:13px;color:#635b52;margin-bottom:8px}
+.brief ul{list-style:none;margin:0;padding:0}
+.brief li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #e6eae2;font-size:14px}
+.brief li em{font-style:normal;font-size:12px;color:#635b52;white-space:nowrap}
+.box{width:18px;height:18px;border:1.5px solid #b5bdb0;border-radius:4px;display:grid;place-items:center;transition:background .4s,border-color .4s}
+.box svg{width:12px;opacity:0;transition:opacity .4s}
+li.ok .box{background:#4d7c3a;border-color:#4d7c3a}
+li.ok .box svg{opacity:1}
+li.ok span{color:#635b52}
+.strip{background:var(--panel);border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:18px 32px;padding:26px max(5vw,16px)}
+.strip b{display:block;font:500 20px/1.2 Newsreader,serif}
+.strip span{font-size:14px;color:var(--soft)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.pill{cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 16px;min-height:44px;font-weight:500;font-size:15px}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill:focus-visible,.add:focus-visible,.go:focus-visible,nav a:focus-visible{outline:3px solid var(--garnet2);outline-offset:2px}
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,22em),1fr));gap:22px}
+.area{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 24px 10px}
+.area h3{font-size:25px;margin-bottom:4px}
+.area p.for{margin:0 0 10px;color:var(--soft);font-size:14px}
+.area ul{list-style:none;margin:0;padding:0}
+.area li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.area li b{font-weight:500;display:block}
+.area li small{display:block;color:var(--soft);font-size:14px}
+.area.none{display:none}
+.zero{color:var(--soft);display:none}
+.add{flex:none;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:4px;padding:7px 12px;min-height:38px;font-size:13px;font-weight:600;white-space:nowrap}
+.add:hover{border-color:var(--garnet2);color:var(--garnet2)}
+.add.on{background:var(--garnet);border-color:var(--garnet);color:#fff}
+.hits .add{border-color:#c9cfc4;color:#2b211a}
+.hits .add.on{color:#fff;border-color:#4d7c3a}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.way{border-top:2px solid var(--ink);padding-top:16px}
+.way h3{font-size:23px;margin-bottom:6px}
+.way p{margin:0;color:var(--soft)}
+.kind{background:var(--panel)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:18px}
+.slot{border:1.5px dashed var(--soft);border-radius:6px;padding:22px;min-height:180px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:var(--card)}
+.slot q{font:500 19px/1.4 Newsreader,serif;color:var(--soft);quotes:none}
+.slot span{font-size:13px;font-weight:600;color:var(--garnet2)}
+.founder{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(28px,5vw,72px);align-items:start}
+.founder p{font-size:17px;margin:0 0 16px;max-width:64ch}
+.creds{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.creds li{padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.sig{font:italic 500 22px/1.3 Newsreader,serif;color:var(--garnet2);margin-top:10px}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+form{display:grid;gap:16px;background:#fff;color:#2b211a;padding:clamp(22px,3vw,34px);border-radius:6px;box-shadow:0 22px 48px #00000055}
+form h2{color:#2b211a}
+form label{display:grid;gap:6px;font-weight:600;font-size:15px}
+form input,form textarea,form select{font-size:16px;padding:12px 14px;border:1.5px solid #c9cfc4;border-radius:4px;background:#fff;color:#2b211a;width:100%}
+form textarea{min-height:120px;resize:vertical}
+form input:focus,form textarea:focus,form select:focus{outline:3px solid #4d7c3a55;border-color:#4d7c3a}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 20px}
+legend{font-weight:600;font-size:15px;margin-bottom:4px}
+fieldset label{display:flex;align-items:center;gap:8px;font-weight:400;min-height:40px}
+fieldset input{width:18px;height:18px;accent-color:#4d7c3a}
+.picked{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#eef4ea;border:1px solid #bcd3ae;border-radius:999px;padding:4px 4px 4px 12px;font-size:14px}
+.chip button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px}
+.chip button:hover{background:#4d7c3a;color:#fff}
+.empty{font-size:14px;color:#635b52}
+.go{cursor:pointer;border:0;background:#4d7c3a;color:#fff;font-weight:600;font-size:17px;padding:15px 22px;border-radius:4px;min-height:52px}
+.go:hover{background:#3d6530}
+.done{display:none;background:#f1f5ef;border-radius:4px;padding:14px;font-size:15px}
+.done.show{display:block}
+.done pre{white-space:pre-wrap;margin:10px 0;font:14px/1.5 Inter,sans-serif}
+.direct h2{color:#fff}
+.direct p{color:#d9e5ee}
+.dl{display:grid;gap:4px;padding:16px 0;border-top:1px solid #ffffff2e}
+.dl b{font:500 21px/1.2 Newsreader,serif}
+.dl a{font-size:17px;overflow-wrap:anywhere}
+.late{background:var(--card);border-bottom:1px solid var(--line)}
+.late .wrap{display:flex;align-items:center;gap:18px;padding:20px max(5vw,16px)}
+.late svg{flex:none;width:54px;height:64px}
+.late b{display:block;font:italic 500 19px/1.3 Newsreader,serif;color:var(--garnet2)}
+.late span{color:var(--soft)}
+.carroll{font:italic 500 19px/1.45 Newsreader,serif;color:var(--soft);max-width:60ch;margin:0 0 28px}
+.carroll cite{font-style:normal;font-family:Inter,sans-serif;font-size:14px;display:block;margin-top:4px}
+.tray{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:30;background:var(--ink);color:var(--bg);border-radius:6px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px #0005;transition:transform .3s ease;max-width:calc(100% - 32px);font-size:15px}
+.tray.show{transform:translate(-50%,0)}
+.tray a{background:var(--garnet);color:#fff;text-decoration:none;font-weight:600;border-radius:4px;padding:10px 14px;white-space:nowrap}
+footer{background:#2b211a;color:#cfdbe4;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#fff}
+@media(max-width:900px){.hero .wrap,.founder,.contact .wrap{grid-template-columns:minmax(0,1fr)}.stage{justify-items:center;margin-bottom:40px}.brief{left:auto;right:0}.ways{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.creds{grid-template-columns:minmax(0,1fr)}.brief{position:relative;bottom:auto;width:100%;margin-top:-60px}.stage{margin-bottom:0}.portrait{width:78%}nav a.l{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box,.box svg,.tray{transition:none}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Six <i>Impossible</i> Things</a>
+    <a class="l" href="#services">Services</a>
+    <a class="l" href="#work">How it works</a>
+    <a class="l" href="#founder">About</a>
+    <a class="l" href="#kind">Clients</a>
+    <a class="cta" href="#contact">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Portland and online</p>
+      <h1>Need it handled? Hire an adult.</h1>
+      <p class="sub">The house stuff, the forms, the family logistics, the business backlog. One person who's done all of it, so you don't need five.</p>
+      <div class="doors" role="group" aria-label="Who is this for">
+        <button type="button" class="door" data-door="i">Just me<span>Errands, forms, life admin</span></button>
+        <button type="button" class="door" data-door="f">My family<span>Home, kids, aging parents</span></button>
+        <button type="button" class="door" data-door="e">My business<span>Founders and small shops</span></button>
+        <button type="button" class="door" data-door="o">My nonprofit<span>Boards, grants, events</span></button>
+      </div>
+      <div class="find">
+        <label for="q">What do you need handled?</label>
+        <input id="q" type="search" placeholder="Try gutters, FAFSA, notary, grants, moving" autocomplete="off">
+        <ul class="hits" id="hits" aria-live="polite"></ul>
+        <p class="hint" id="hint">Search every service, or browse them below.</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="portrait" id="portrait">
+        <img src="img/danielle-red.jpg" alt="Danielle in a red suit, seated on a stool" width="767" height="925">
+      </div>
+      <div class="brief" aria-label="Six sample tasks">
+        <h3>Six impossible things</h3>
+        <div class="d">All before breakfast</div>
+        <ul id="brief"></ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>20 years</b><span>of getting things done</span></div>
+    <div><b>Board and nonprofit pro</b><span>agendas to audits</span></div>
+    <div><b>Paralegal and notary</b><span>paperwork is my love language</span></div>
+    <div><b>Portland based</b><span>in person here, online anywhere</span></div>
+  </div>
+</div>
+
+<div class="late" aria-live="off">
+  <div class="wrap">
+    <svg viewBox="0 0 54 64" aria-hidden="true"><path d="M27 2v8" stroke="#8a6342" stroke-width="3"/><circle cx="27" cy="5" r="4" fill="none" stroke="#8a6342" stroke-width="2.5"/><circle cx="27" cy="38" r="24" fill="#c9a46c"/><circle cx="27" cy="38" r="19" fill="#fff" stroke="#8a6342" stroke-width="1.5"/><path d="M27 38V24M27 38l9 5" stroke="#2b211a" stroke-width="2.5" stroke-linecap="round"/><circle cx="27" cy="38" r="2" fill="#2b211a"/></svg>
+    <div><b>"Oh dear! Oh dear! I shall be too late!"</b><span id="seasonP"></span></div>
+  </div>
+</div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <p class="kicker">Curiouser and curiouser</p>
+    <h2>Pick a pile</h2>
+    <p class="lede">Choose who it's for, then tap Add on anything you want off your plate.</p>
+    <div class="controls" id="aud" role="group" aria-label="Filter by client type"></div>
+    <div class="areas" id="areas"></div>
+    <p class="zero" id="zero">Nothing matches that search. Tell me about it in the form below anyway.</p>
+  </div>
+</section>
+
+<section class="band kind" id="work">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>One job, or ongoing help</h2>
+    <p class="carroll">"Begin at the beginning, and go on till you come to the end: then stop."<cite>The King of Hearts</cite></p>
+    <div class="ways">
+      <div class="way"><h3>A single project</h3><p>A move, a cleanout, a grant, a website. Scoped up front, then done.</p></div>
+      <div class="way"><h3>Ongoing support</h3><p>Weekly or monthly help with a household, a business, or a board.</p></div>
+      <div class="way"><h3>Consulting</h3><p>A plan and a system you can run yourself. By the hour.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="founder">
+  <div class="wrap founder">
+    <div>
+      <p class="kicker">"Who in the world am I?"</p>
+      <h2>Who's the adult</h2>
+      <figure class="snap"><img src="img/danielle-wings.jpg" alt="Danielle smiling in white angel wings" width="640" height="800" loading="lazy"></figure>
+      <ul class="creds">
+        <li>BA in English, writing focus, University of Washington</li>
+        <li>Paralegal certificate, Portland Community College</li>
+        <li>Commissioned Oregon notary</li>
+        <li>Trained court reporter</li>
+        <li>Asana AI certified</li>
+        <li>Founder, Six Impossible Things consulting, 2018 to 2023</li>
+      </ul>
+    </div>
+    <div>
+      <p>I'm Danielle. For about twenty years I've been the person families and organizations call when something needs handling and nobody knows where to start.</p>
+      <p>I ran operations at a Portland nonprofit for ten years, managed board services for a statewide organization, worked in law offices, and ran my own consulting practice.</p>
+      <p>Nobody's to-do list is one kind of thing. A grant deadline, a dryer vent, and a board packet can all land in the same week. You shouldn't need three people for that.</p>
+      <p class="sig">Six impossible things before breakfast. Then the dishes.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band kind" id="kind">
+  <div class="wrap">
+    <p class="kicker">From the tea party</p>
+    <h2>Kind words</h2>
+    <p class="lede">Placeholders for now. Each one gets a real quote and a first name.</p>
+    <div class="slots" id="slots"></div>
+  </div>
+</section>
+
+<section class="band hero contact" id="contact">
+  <div class="wrap">
+    <form id="form" novalidate>
+      <h2>Hand it to me</h2>
+      <div class="picked" id="picked"></div>
+      <div class="row">
+        <label for="cf-name">Name<input id="cf-name" autocomplete="name"></label>
+        <label for="cf-reach">Email or phone<input id="cf-reach" autocomplete="email"></label>
+      </div>
+      <label for="cf-type">I'm reaching out as
+        <select id="cf-type"><option>An individual</option><option>A family</option><option>An entrepreneur</option><option>A business or nonprofit</option></select>
+      </label>
+      <fieldset>
+        <legend>Best way to reach you</legend>
+        <label><input type="radio" name="pref" id="cf-p1" value="Email" checked> Email</label>
+        <label><input type="radio" name="pref" id="cf-p2" value="Call"> Call</label>
+        <label><input type="radio" name="pref" id="cf-p3" value="Text"> Text</label>
+      </fieldset>
+      <label for="cf-msg">What's going on?<textarea id="cf-msg" placeholder="A few sentences is plenty. What it is, when it needs to happen, and where."></textarea></label>
+      <button class="go" type="submit">Send it down the rabbit hole</button>
+      <div class="done" id="done" aria-live="polite"></div>
+    </form>
+    <div class="direct">
+      <h2>Or reach out directly</h2>
+      <div class="dl"><b>Email</b><a id="w-email"></a></div>
+      <div class="dl"><b>Call</b><a id="w-call"></a></div>
+      <div class="dl"><b>Text</b><a id="w-text"></a></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span>Six Impossible Things, Portland, Oregon. We're all mad here, mostly about paperwork.</span>
+    <span>Interested in joining the team? <a href="#contact">Get in touch</a></span>
+  </div>
+</footer>
+
+<div class="tray" id="tray" aria-live="polite"><span id="trayN"></span><a href="#contact">Review request</a></div>
+
+<script>
+{
+const CONTACT={email:"ellerhodes316@gmail.com",phone:"971-270-6302",digits:"9712706302"};
+const AUD=[["all","Everyone"],["i","Individuals"],["f","Families"],["e","Entrepreneurs"],["o","Businesses and nonprofits"]];
+const AREAS=[
+ {name:"Home",for:"The house stuff you keep meaning to get to",items:[
+  ["Cleaning","Regular, deep, or move-out","if"],["Organizing","Closets, garages, kitchens, whole houses","if"],
+  ["Family systems","Shared calendars, chores, who does what","f"],
+  ["Seasonal upkeep","Gutters, dryer vents, the yearly junk cull","if"],
+  ["Yard and garden grunt work","","if"],["Electrical work","","if"],
+  ["Storage unit cleanouts","Sort it, sell it, donate it, haul it","if"],
+  ["Moving help","Packing, change of address, utilities, setup","ife"],
+  ["House hunting legwork","Listings, showings, applications","if"],
+  ["House sitting","Plus pets and plants","if"]]},
+ {name:"Paperwork",for:"Forms, offices, deadlines, hold music",items:[
+  ["Government applications","Jobs, taxes, benefits, certifications","ife"],
+  ["DMV, passports, renewals","","if"],
+  ["Enrollment help","GED, driving school, FAFSA, college applications","if"],
+  ["Finding legal resources","The right people and forms for your court case","ifeo"],
+  ["Small claims paperwork and filing","","ie"],
+  ["Process serving and court filings","","ieo"],
+  ["Insurance claims and disputes","","ife"],
+  ["Landlord problems","Getting it in writing","if"],
+  ["Billing errors and subscriptions","Cancel it, dispute it, get the money back","if"],
+  ["After someone dies","Accounts, bills, belongings","if"],
+  ["Divorce logistics","Paperwork, address changes, splitting a household","if"],
+  ["Notary","Commissioned in Oregon","ifeo"]]},
+ {name:"People",for:"Teaching, launching, untangling",items:[
+  ["Aging parents","Medicare, appointments, downsizing","f"],
+  ["Tutoring and academic coaching","","if"],
+  ["Launching a teenager","First resume, first job, bank account, license","f"],
+  ["Advice","The honest kind","ife"],
+  ["Digital cleanup","Inbox, photos, family calendars","ife"],
+  ["Tech setup for people who hate tech","","if"],
+  ["Temp work","Short-term help for your office or project","eo"]]},
+ {name:"Words",for:"Getting it down right",items:[
+  ["Resume editing","","i"],
+  ["Editing books and long work","","ie"],
+  ["Grad school papers","","i"],
+  ["Transcription","","ieo"],
+  ["Meeting minutes","","eo"],
+  ["Grant writing","","eo"]]},
+ {name:"Business",for:"For people building something",items:[
+  ["Consulting","","eo"],["Business plans","","e"],
+  ["Websites","","eo"],["Flyers and graphic design","","eo"],
+  ["Marketing calendars","","eo"],["Social media","","eo"],
+  ["Brainstorming with founders","","e"],
+  ["Marketing for writers and artists","","ie"],
+  ["Grant research","Finding money you qualify for","eo"],
+  ["Board support","Agendas, packets, minutes, calendars","o"],
+  ["Events and workshops","Including the livestream tech","eo"],
+  ["Compliance reporting","Campaign finance and lobbying reports","o"],
+  ["Scheduling systems","","eo"],
+  ["Asana and project tool setup","","eo"],
+  ["Starting a nonprofit","Fiscal sponsors, bylaws, a board","o"]]}
+];
+const BRIEF=[["Board packet out the door","6:02"],["FAFSA submitted","6:20"],["Storage unit emptied","6:41"],["Grant draft to the reviewer","7:05"],["Gutters cleaned","7:30"],["Lease notarized","7:58"]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const all=AREAS.flatMap(a=>a.items.map(([t,d,w])=>({t,d,w,a:a.name})));
+const picked=new Set();
+let aud="all";
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const SEASON=["Tax documents, the post-holiday junk cull, new calendars.","Tax filing, FAFSA, spring planning.","Garden prep, spring cleaning, closets.","The tax deadline, yard work, gutters after winter.","Graduation paperwork, summer jobs for teens, moving season.","Moves, summer schedules, the garden.","Storage cleanouts, back-to-school paperwork.","School enrollments, the dryer vent before fall.","Fall cleanup, calendars reset, grant deadlines.","Gutters, leaves, open enrollment.","Gutters before the big rains, dryer vents before the holidays, the year-end paperwork pile.","Year-end receipts, holiday hosting, getting the house back after."];
+const nowM=new Date();
+$("seasonP").textContent="Due around "+nowM.toLocaleString("en-US",{month:"long"})+": "+SEASON[nowM.getMonth()];
+$("w-email").textContent=CONTACT.email;$("w-email").href="mailto:"+CONTACT.email;
+$("w-call").textContent=CONTACT.phone;$("w-call").href="tel:"+CONTACT.digits;
+$("w-text").textContent=CONTACT.phone;$("w-text").href="sms:"+CONTACT.digits;
+
+const tick='<svg viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3.5" fill="none" stroke="#fff" stroke-width="2"/></svg>';
+$("brief").innerHTML=BRIEF.map(([t,h])=>`<li><div class="box">${tick}</div><span>${esc(t)}</span><em>${esc(h)}</em></li>`).join("");
+const rows=[...$("brief").children];
+if(reduce){rows.forEach(r=>r.classList.add("ok"))}
+else{let i=0;const step=()=>{if(i<rows.length){rows[i].classList.add("ok");i++;setTimeout(step,900)}else{setTimeout(()=>{rows.forEach(r=>r.classList.remove("ok"));i=0;setTimeout(step,900)},3200)}};setTimeout(step,800)}
+
+const addBtn=t=>{const on=picked.has(t);return `<button type="button" class="add${on?" on":""}" data-add="${esc(t)}" aria-pressed="${on}">${on?"Added":"Add"}</button>`};
+
+function renderAud(){$("aud").innerHTML=AUD.map(([k,n])=>`<button type="button" class="pill" data-aud="${k}" aria-pressed="${k===aud}">${esc(n)}</button>`).join("")}
+const open=new Set();
+function renderAreas(){
+ let shown=0;
+ $("areas").innerHTML=AREAS.map((a,ai)=>{
+  const its=a.items.filter(([t,d,w])=>aud==="all"||w.includes(aud));
+  shown+=its.length;
+  const cut=open.has(ai)?its:its.slice(0,5);
+  const btn=its.length>5?`<button type="button" class="more" data-more="${ai}">${open.has(ai)?"Show fewer":"Show all "+its.length}</button>`:"";
+  return `<div class="area${its.length?"":" none"}"><h3>${esc(a.name)}</h3><p class="for">${esc(a.for)}</p><ul>${cut.map(([t,d])=>`<li><div><b>${esc(t)}</b>${d?`<small>${esc(d)}</small>`:""}</div>${addBtn(t)}</li>`).join("")}</ul>${btn}</div>`;
+ }).join("");
+ $("zero").style.display=shown?"none":"block";
+}
+function renderHits(){
+ const q=$("q").value.trim().toLowerCase();
+ if(!q){$("hits").innerHTML="";$("hint").textContent="Search every service, or browse them below.";return}
+ const ws=q.split(/\s+/);
+ const res=all.filter(x=>ws.every(w=>(x.t+" "+x.d+" "+x.a).toLowerCase().includes(w))).slice(0,5);
+ $("hits").innerHTML=res.map(x=>`<li><div>${esc(x.t)}<small>${esc(x.a)}</small></div>${addBtn(x.t)}</li>`).join("");
+ $("hint").textContent=res.length?"Add what fits, then send a request when you're ready.":"Not listed, but probably something I do. Describe it in the consultation form.";
+}
+function renderPicked(){
+ const arr=[...picked];
+ $("picked").innerHTML=arr.length?arr.map(t=>`<span class="chip">${esc(t)}<button type="button" data-rm="${esc(t)}" aria-label="Remove ${esc(t)}">×</button></span>`).join(""):`<span class="empty">Nothing added yet. You can just describe what you need.</span>`;
+ $("tray").classList.toggle("show",arr.length>0);
+ $("trayN").textContent=arr.length+(arr.length===1?" service":" services")+" in your request";
+}
+function slots(){
+ const labels=["Home","Paperwork","People","Business"];
+ $("slots").innerHTML=labels.map(l=>`<div class="slot"><q>Testimonial to add.</q><span>${esc(l)}</span></div>`).join("");
+}
+function refresh(){renderAreas();renderHits();renderPicked()}
+
+document.addEventListener("click",e=>{
+ const a=e.target.closest("[data-add]");if(a){const t=a.dataset.add;picked.has(t)?picked.delete(t):picked.add(t);refresh();return}
+ const r=e.target.closest("[data-rm]");if(r){picked.delete(r.dataset.rm);refresh();return}
+ const m=e.target.closest("[data-more]");if(m){const k=+m.dataset.more;open.has(k)?open.delete(k):open.add(k);renderAreas();return}
+ const dr=e.target.closest("[data-door]");if(dr){aud=dr.dataset.door;renderAud();renderAreas();const mp={i:"An individual",f:"A family",e:"An entrepreneur",o:"A business or nonprofit"};$("cf-type").value=mp[aud];$("services").scrollIntoView();return}
+ const p=e.target.closest("[data-aud]");if(p){aud=p.dataset.aud;renderAud();renderAreas();
+  const map={i:"An individual",f:"A family",e:"An entrepreneur",o:"A business or nonprofit"};if(map[aud])$("cf-type").value=map[aud]}
+});
+$("q").addEventListener("input",renderHits);
+
+$("form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("cf-name").value.trim(),reach=$("cf-reach").value.trim(),msg=$("cf-msg").value.trim(),type=$("cf-type").value;
+ const pref=(document.querySelector("input[name=pref]:checked")||{}).value||"Email";
+ const d=$("done");
+ if(!name||!reach){d.className="done show";d.textContent="Please add your name and an email or phone number so I can get back to you.";return}
+ const list=[...picked];
+ const body=`Name: ${name}\nContact: ${reach}\nPreferred: ${pref}\nReaching out as: ${type}\n\nServices:\n${list.length?list.map(x=>"- "+x).join("\n"):"(none selected)"}\n\n${msg}`;
+ const subj="Consultation request: "+(list.length?list.slice(0,3).join(", "):name);
+ const href="mailto:"+CONTACT.email+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
+ d.className="done show";
+ d.innerHTML=`<b>Your email app should open with this filled in.</b> If it doesn't, copy it and send it to ${esc(CONTACT.email)}.<pre>${esc(body)}</pre><button type="button" class="add" id="cp">Copy request</button>`;
+ $("cp").addEventListener("click",()=>{navigator.clipboard.writeText(body).then(()=>{$("cp").textContent="Copied"},()=>{$("cp").textContent="Select and copy above"})});
+ location.href=href;
+});
+
+renderAud();slots();refresh();
+}
+</script>
+</body>
+</html>
